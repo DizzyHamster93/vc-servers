@@ -114,7 +114,7 @@ jobs:
               const name = total[s.city] > 1 ? `${s.city} ${used[s.city]}` : s.city;
               const link = `https://www.roblox.com/games/start?placeId=${PLACE}&gameInstanceId=${s.id}#${since[s.id].rough ? "a" : ""}${since[s.id].at}`;
               const code = `game:GetService("TeleportService"):TeleportToPlaceInstance(${PLACE}, "${s.id}", game:GetService("Players").LocalPlayer)`;
-              return `**${name}**\n${s.playing}/${s.most} players${s.playing >= s.most ? " (full)" : ""}\n${uptime(since[s.id])}\n[Join](${link})\n\`\`\`lua\n${code}\n\`\`\``;
+              return `**${name}**\n${s.playing}/${s.most} players\n${uptime(since[s.id])}\n[Join](${link})\n\`\`\`lua\n${code}\n\`\`\``;
             });
             if (lines.length > 10) lines.splice(10, lines.length, `and ${all.length - 10} more`);
             const count = all.length ? all.reduce((n, s) => n + s.playing, 0) : null;
